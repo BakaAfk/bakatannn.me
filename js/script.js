@@ -69,13 +69,13 @@ function initScrollEffects() {
           }, (index + 7) * 100);
         });
 
-        // Trigger Discord presence widget animation
-        const display = document.querySelector('.display');
-        if (display) {
+        // Trigger Discord presence & new widget animations
+        const extraCards = document.querySelectorAll('.display, .osu-card, .github-card, .pat-card, .mal-card');
+        extraCards.forEach((card, index) => {
           setTimeout(() => {
-            display.setAttribute('data-animated', 'true');
-          }, 900);
-        }
+            card.setAttribute('data-animated', 'true');
+          }, 900 + (index * 100));
+        });
       }
 
     } catch (error) {

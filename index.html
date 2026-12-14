@@ -145,9 +145,71 @@
         </div>
         <div class="activities"></div>
       </div>
+
+      <!-- Widget 1: osu! Live Profile & Recent Play (std + mania) -->
+      <section class="osu-card" aria-label="osu! Profile">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-badge-icon osu-badge-icon" aria-hidden="true">
+              <svg viewBox="25 25 300 300" width="24" height="24"><circle cx="175" cy="175" r="143.7" fill="#f6a"/><text x="175" y="202" text-anchor="middle" fill="#fff" font-family="Quicksand, Arial, sans-serif" font-size="92" font-weight="bold">osu!</text></svg>
+            </span>
+            <div>
+              <div class="card-title">osu! Profile</div>
+              <div class="card-subtitle" id="osuUserLabel">BakaAfk</div>
+            </div>
+          </div>
+          <div class="osu-controls">
+            <div class="osu-tabs" role="group" aria-label="osu! mode">
+              <button type="button" class="osu-tab is-active" data-osu-mode="osu" aria-pressed="true">osu!std</button>
+              <button type="button" class="osu-tab" data-osu-mode="mania" aria-pressed="false">osu!mania</button>
+            </div>
+            <a id="osuProfileLink" class="card-ext-link" href="https://osu.ppy.sh/users/21946517/osu" target="_blank" rel="noopener noreferrer" title="Open osu! profile">↗</a>
+          </div>
+        </div>
+        <div id="osuContent" class="osu-content">
+          <div class="widget-placeholder">Loading osu! stats...</div>
+        </div>
+      </section>
+
+      <!-- Widget 6: GitHub Activity Heatmap & Latest Commit -->
+      <section class="github-card" aria-label="GitHub Activity">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-badge-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 1024 1024" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <div class="card-title">GitHub Activity</div>
+              <div class="card-subtitle">Last 16 weeks</div>
+            </div>
+          </div>
+          <div class="gh-header-right">
+            <span id="ghTotal" class="pill-tag">...</span>
+            <a class="card-ext-link" href="https://github.com/BakaAfk" target="_blank" rel="noopener noreferrer" title="Open GitHub profile">↗</a>
+          </div>
+        </div>
+        <div class="gh-heatmap-wrap">
+          <div id="ghHeatmap" class="gh-heatmap" aria-label="GitHub 16-week contribution heatmap"></div>
+        </div>
+        <div class="gh-footer-row">
+          <span class="gh-activity-heading">Recent Activity</span>
+          <div class="gh-legend" aria-hidden="true">
+            <span>Less</span>
+            <span class="gh-cell" data-level="0"></span>
+            <span class="gh-cell" data-level="1"></span>
+            <span class="gh-cell" data-level="2"></span>
+            <span class="gh-cell" data-level="3"></span>
+            <span class="gh-cell" data-level="4"></span>
+            <span>More</span>
+          </div>
+        </div>
+        <div id="ghActivities" class="gh-activities">
+          <div class="widget-placeholder">Loading recent activity...</div>
+        </div>
+      </section>
     </main>
     <aside>
-      <div class="project">
+      <div class="project" data-repo="BakaAfk/MIniGLF">
         <a href="https://github.com/BakaAfk/MIniGLF">
           <div class="bold">BakaAfk/MiniGLF</div>
           <div class="opaque">Adv Programming game project - A 2D topdown golf made with C++ and SDL2</div>
@@ -167,7 +229,7 @@
           </div>
         </a>
       </div>
-      <div class="project">
+      <div class="project" data-repo="BakaAfk/MahihiShiina-2.0">
         <a href="https://github.com/BakaAfk/MahihiShiina-2.0">
           <div class="bold">BakaAfk/MahihiShiina-2.0</div>
           <div class="opaque">A simple multi-purpose Discord bot for my server</div>
@@ -187,7 +249,7 @@
           </div>
         </a>
       </div>
-      <div class="project">
+      <div class="project" data-repo="im-yuuki/Exterminator3618">
         <a href="https://github.com/im-yuuki/Exterminator3618">
           <div class="bold">im-yuuki/Exterminator3618</div>
           <div class="opaque">OOP Game Project - Arkanoid with LAN Multiplayer</div>
@@ -210,7 +272,43 @@
       
       
       <!-- Add more projects as needed -->
-      
+
+      <!-- Widget 3: Pat Mahiru Interactive Counter -->
+      <section class="pat-card" aria-label="Pat Mahiru Counter">
+        <div class="pat-top">
+          <div class="pat-avatar-wrap">
+            <img src="assets/avatar.jpg" alt="Mahiru Shiina" class="pat-avatar" width="54" height="54" draggable="false">
+            <div id="patParticles" class="pat-particles" aria-hidden="true"></div>
+          </div>
+          <div class="pat-info">
+            <div class="card-title">Pat Mahiru</div>
+            <div class="pat-counter-row">
+              <span id="patCount" class="pat-count">...</span>
+              <span class="pat-unit">pats</span>
+              <span id="patSyncNote" class="pat-sync-note"></span>
+            </div>
+          </div>
+        </div>
+        <button id="patButton" type="button" class="pat-button">Pat Mahiru ♥</button>
+      </section>
+
+      <!-- Widget 4: MyAnimeList Mini Card -->
+      <section class="mal-card" aria-label="MyAnimeList Manga Profile">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="mal-badge" aria-hidden="true">MAL</span>
+            <div>
+              <div class="card-title">MyAnimeList</div>
+              <div class="card-subtitle">BakaAfk • Manga</div>
+            </div>
+          </div>
+          <a id="malProfileLink" class="card-ext-link" href="https://myanimelist.net/mangalist/BakaAfk" target="_blank" rel="noopener noreferrer" title="Open MyAnimeList manga list">↗</a>
+        </div>
+        <div id="malStats" class="mal-stats">
+          <div class="widget-placeholder">Loading MAL manga...</div>
+        </div>
+        <div id="malUpdates" class="mal-updates"></div>
+      </section>
     </aside>
   </div>
   <footer>
@@ -224,5 +322,6 @@
     <span id="viewCount">Loading...</span>
   </div>
   <script src="js/script.js?v=3"></script>
+  <script src="js/widgets.js?v=5"></script>
 </body>
 </html>
