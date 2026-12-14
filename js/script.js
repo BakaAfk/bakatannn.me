@@ -13,26 +13,46 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Initialize scroll functionality
   initScrollEffects();
+
+  // Click name SVG to replay handwriting animation
+  const nameHeading = document.querySelector('.name-heading');
+  const nameSvg = document.querySelector('.name-svg');
+  if (nameHeading && nameSvg) {
+    nameHeading.addEventListener('click', () => {
+      nameSvg.classList.add('is-replaying');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nameSvg.classList.remove('is-replaying');
+        });
+      });
+    });
+  }
 });
 
 function initScrollEffects() {
+  let hasAnimated = false;
+
   // Scroll effect for background and widgets
   window.addEventListener('scroll', () => {
     try {
       const scroll = Math.min(window.scrollY / window.innerHeight, 1);
       document.body.style.setProperty('--scroll', scroll);
 
-      // Hide scroll down container after scrolling begins
+      // Toggle scroll down container visibility based on scroll position
       const scrollDownContainer = document.querySelector('.scroll-down-container');
-      if (scroll > 0.05) {
-        if (scrollDownContainer) {
+      if (scrollDownContainer) {
+        if (scroll > 0.05) {
           scrollDownContainer.style.opacity = '0';
           scrollDownContainer.style.pointerEvents = 'none';
+        } else {
+          scrollDownContainer.style.opacity = '';
+          scrollDownContainer.style.pointerEvents = '';
         }
       }
 
-      // Trigger widget animations when scrolled
-      if (scroll >= 0) {
+      // Trigger widget animations once when scrolled
+      if (!hasAnimated && scroll >= 0) {
+        hasAnimated = true;
         const widgets = document.querySelectorAll('.widget');
         widgets.forEach((widget, index) => {
           setTimeout(() => {
